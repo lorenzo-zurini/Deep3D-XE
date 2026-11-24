@@ -143,6 +143,9 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: docs/releases
       - uses: actions/download-artifact@v4
         with:
           merge-multiple: true
@@ -150,5 +153,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # the version's own notes (docs/releases/<tag>.md) when written, the commits since the last tag after them
+          notes=(--generate-notes)
+          [ -f "docs/releases/$GITHUB_REF_NAME.md" ] && notes+=(--notes-file "docs/releases/$GITHUB_REF_NAME.md")
           gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --title "Deep3D-XE $GITHUB_REF_NAME" \
-            --generate-notes Deep3D-XE-x86_64.AppImage Deep3D-XE-windows-x64.zip
+            "${notes[@]}" Deep3D-XE-x86_64.AppImage Deep3D-XE-windows-x64.zip

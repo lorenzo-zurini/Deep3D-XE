@@ -1,0 +1,44 @@
+name: Bug report
+description: Something looks, sounds or plays wrong, or the game crashes
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Press F9 right after it happens** (R3 on a controller). That keeps the last minute as a
+        replay, `demos/bug-*.demo`, and writes `logs/manual_*.txt`, both next to the game. A replay
+        lets us see exactly what you saw: please attach both files (zip them if GitHub refuses
+        `.demo`). Never attach the game's JARs.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, what you got. Screenshots (F12) help.
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: The F9 files
+      description: Drag `demos/bug-*.demo` and `logs/manual_*.txt` here. On a crash, attach `logs/deep3d.log` instead.
+  - type: dropdown
+    id: graphics
+    attributes:
+      label: Graphics
+      options: [Original, Remastered, Both]
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System
+      description: OS, GPU and driver, how you run it (AppImage, Windows zip, own build)
+      placeholder: Arch Linux, GTX 1070 / NVIDIA 580, AppImage v1.0
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The release, or the commit of your build
+      placeholder: v1.0

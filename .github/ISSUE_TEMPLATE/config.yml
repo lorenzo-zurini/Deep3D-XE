@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Where do I get the game files?
+    url: https://github.com/lorenzo-zurini/Deep3D-XE#download
+    about: The game data is not part of this project, and issues can't help you find it. You need your own copies of the original JARs.
